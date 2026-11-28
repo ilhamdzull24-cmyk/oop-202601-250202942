@@ -1,12 +1,30 @@
 package id.ac.upb.asetpinjam.model;
 
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DIAJUKAN;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DIBATALKAN;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DIKEMBALIKAN;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DIPINJAM;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DISETUJUI;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.DITOLAK;
+import static id.ac.upb.asetpinjam.model.StatusPeminjaman.TERLAMBAT;
+
+import id.ac.upb.asetpinjam.exception.StatusTidakSahException;
 import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Satu pengajuan peminjaman aset oleh seorang peminjam pada rentang waktu tertentu.
  * Konstruktor dan getter DISEDIAKAN dosen. Anda mengerjakan ubahStatus (minggu 9).
  */
 public class Peminjaman {
+
+    /** Perpindahan status yang sah (docs/aturan-bisnis.md). Status akhir tidak punya tujuan. */
+    private static final Map<StatusPeminjaman, Set<StatusPeminjaman>> PERPINDAHAN_SAH = Map.of(
+            DIAJUKAN, Set.of(DISETUJUI, DITOLAK),
+            DISETUJUI, Set.of(DIPINJAM, DIBATALKAN),
+            DIPINJAM, Set.of(DIKEMBALIKAN, TERLAMBAT),
+            TERLAMBAT, Set.of(DIKEMBALIKAN));
 
     private final String id;
     private final Peminjam peminjam;
@@ -59,10 +77,16 @@ public class Peminjaman {
     }
 
     /**
-     * TODO minggu 9: pindahkan ke status baru hanya jika perpindahan sah menurut
-     * docs/aturan-bisnis.md. Jika tidak sah, lempar StatusTidakSahException (dengan pesan jelas).
+     * Pindah ke status baru hanya jika perpindahan sah. Jika tidak sah, lempar
+     * StatusTidakSahException dan status tetap seperti semula (cek dulu, baru ubah).
      */
     public void ubahStatus(StatusPeminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: Peminjaman.ubahStatus");
+        if (baru == null) {
+            throw new IllegalArgumentException("status baru tidak boleh null");
+        }
+        if (!PERPINDAHAN_SAH.getOrDefault(status, Set.of()).contains(baru)) {
+            throw new StatusTidakSahException(status, baru);
+        }
+        this.status = baru;
     }
 }
