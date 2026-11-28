@@ -41,13 +41,27 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: DendaProgresif.java
 - Tes yang membuktikan: Minggu05AbstraksiTest.dendaProgresifMemenuhiSyaratMinimal
 
- ## A-04: status yang menempati jadwal
+## A-04: status yang menempati jadwal
 - Pertanyaan: apakah peminjaman berstatus DITOLAK atau DIBATALKAN masih menempati jadwal?
 - Keputusan: tidak. Hanya peminjaman selain DITOLAK dan DIBATALKAN yang menempati jadwal. DIAJUKAN tetap menempati jadwal.
 - Alasan: pengajuan yang ditolak atau dibatalkan tidak akan terjadi, jadi aset itu bebas dipinjam pada waktu yang sama. DIAJUKAN tetap menempati supaya dua pengajuan tidak saling berebut slot yang sama.
 - Dampak ke kode: JadwalPeminjaman.bentrok (method pembantu menempatiJadwal).
 - Tes yang membuktikan: BatasBentrokTest.peminjamanDitolakTidakMenempatiJadwal, BatasBentrokTest.peminjamanDibatalkanTidakMenempatiJadwal, BatasBentrokTest.peminjamanDiajukanMasihMenempatiJadwal 
 
+## A-05: status yang dihitung dalam kuota laptop
+- Pertanyaan: apakah peminjaman berstatus DIAJUKAN ikut dihitung dalam kuota laptop?
+- Keputusan: tidak. Kuota hanya dihitung dari laptop berstatus DISETUJUI atau DIPINJAM milik peminjam yang sama. Peminjaman berstatus DIAJUKAN, DITOLAK, dan DIBATALKAN tidak dihitung.
+- Alasan: aturan bisnis menyebutkan bahwa kuota berlaku untuk laptop yang sedang aktif, yaitu yang berstatus DISETUJUI atau DIPINJAM. Pengajuan yang belum disetujui belum memegang laptop, sedangkan pengajuan yang ditolak atau dibatalkan tidak akan terjadi.
+- Dampak ke kode: `JadwalPeminjaman.ajukan` menyaring status DISETUJUI atau DIPINJAM ketika menghitung jumlah laptop aktif.
+- Tes yang membuktikan: `KeputusanExceptionTest.diajukanTidakDihitungDalamKuota`, `KeputusanExceptionTest.dipinjamDihitungDalamKuota`, `KeputusanExceptionTest.ditolakTidakDihitungDalamKuota`, `KeputusanExceptionTest.dibatalkanTidakDihitungDalamKuota`
+
+## A-06: pembatalan langsung dari status DIAJUKAN
+- Pertanyaan: apakah peminjaman yang masih berstatus DIAJUKAN boleh langsung dibatalkan?
+- Keputusan: tidak boleh. Status DIAJUKAN hanya dapat berpindah ke DISETUJUI atau DITOLAK, sedangkan DIBATALKAN hanya dapat dicapai dari DISETUJUI.
+- Alasan: keputusan ini mengikuti tabel perpindahan status pada aturan bisnis, sehingga alur status tetap konsisten dan mudah diuji.
+- Dampak ke kode: `Peminjaman.ubahStatus` memakai tabel `PERPINDAHAN_SAH` dan melempar `StatusTidakSahException` untuk perpindahan di luar tabel.
+- Tes yang membuktikan: `KeputusanExceptionTest.diajukanLangsungDibatalkanTidakSah`
+  
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
