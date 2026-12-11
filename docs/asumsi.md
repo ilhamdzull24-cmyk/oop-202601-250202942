@@ -62,6 +62,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: `Peminjaman.ubahStatus` memakai tabel `PERPINDAHAN_SAH` dan melempar `StatusTidakSahException` untuk perpindahan di luar tabel.
 - Tes yang membuktikan: `KeputusanExceptionTest.diajukanLangsungDibatalkanTidakSah`
   
+## A-07: penanganan masukan pada AsetFactory
+- Pertanyaan: bagaimana factory memperlakukan masukan atribut yang berspasi atau berbeda huruf besar dan kecil?
+- Keputusan: kapasitas di-trim sebelum diubah menjadi bilangan bulat, sedangkan tingkat risiko di-trim dan tidak peka huruf besar-kecil ("tinggi" dianggap TINGGI). Jumlah atribut yang kurang atau berlebih, kapasitas bukan angka, dan tingkat risiko yang tidak dikenal ditolak dengan IllegalArgumentException.
+- Alasan: masukan ini biasanya berasal dari teks (formulir atau JSON), jadi spasi dan huruf kecil yang tidak disengaja sebaiknya dimaafkan, sedangkan jumlah atribut yang salah menandakan kesalahan pemanggil sehingga harus ditolak dengan pesan yang jelas.
+- Dampak ke kode: `AsetFactory.buat` beserta method pembantu `periksaJumlah`, `keBilanganBulat`, dan `keTingkatRisiko`.
+- Tes yang membuktikan: `PolaDesainTest.factoryMenerimaKapasitasDenganSpasiDiSekitarAngka`, `PolaDesainTest.factoryMenerimaTingkatRisikoTanpaPeduliHurufBesarKecil`, `PolaDesainTest.factoryMenolakAtributBerlebih`
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
