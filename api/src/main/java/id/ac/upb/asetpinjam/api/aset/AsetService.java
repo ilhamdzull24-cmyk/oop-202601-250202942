@@ -1,5 +1,7 @@
 package id.ac.upb.asetpinjam.api.aset;
 
+import id.ac.upb.asetpinjam.factory.AsetFactory;
+import id.ac.upb.asetpinjam.model.Aset;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -17,25 +19,55 @@ public class AsetService {
     }
 
     /**
-     * TODO minggu 12: buat aset dari permintaan lalu simpan.
+     * Buat aset dari permintaan lalu simpan. Atribut yang null diteruskan apa adanya ke AsetFactory,
+     * yang menolaknya dengan IllegalArgumentException (dipetakan ke HTTP 400).
      * Minggu 13: kode yang sudah ada melempar AsetSudahAdaException.
      */
     public AsetResponse buat(AsetRequest permintaan) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.buat");
+        if (permintaan == null) {
+            throw new IllegalArgumentException("badan permintaan tidak boleh kosong");
+        }
+        if (permintaan.jenis() == null) {
+            throw new IllegalArgumentException("jenis aset tidak boleh kosong");
+        }
+        Aset aset = AsetFactory.buat(
+                permintaan.jenis(), permintaan.kode(), permintaan.nama(), atributDari(permintaan));
+        repository.simpan(aset);
+        return AsetResponse.dari(aset);
     }
 
-    /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
+    /** Urutan atribut mengikuti kontrak AsetFactory.buat. */
+    private static String[] atributDari(AsetRequest p) {
+        return switch (p.jenis()) {
+            case RUANG -> new String[] {p.kapasitas() == null ? null : String.valueOf(p.kapasitas())};
+            case LAPTOP -> new String[] {p.spesifikasi(), p.nomorInventaris()};
+            case ALAT_LAB -> new String[] {p.laboratorium(), p.tingkatRisiko()};
+        };
+    }
+
+    /** Tidak ketemu melempar AsetTidakDitemukanException. */
     public AsetResponse cari(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.cari");
+        return repository.cariByKode(normalisasi(kode))
+                .map(AsetResponse::dari)
+                .orElseThrow(() -> new AsetTidakDitemukanException(kode));
     }
 
-    /** TODO minggu 12. */
     public List<AsetResponse> semua() {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.semua");
+        return repository.semua().stream().map(AsetResponse::dari).toList();
     }
 
-    /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
+    /** Tidak ketemu melempar AsetTidakDitemukanException. */
     public void hapus(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.hapus");
+        if (!repository.hapus(normalisasi(kode))) {
+            throw new AsetTidakDitemukanException(kode);
+        }
+    }
+
+    /** Kode di penyimpanan sudah dinormalisasi oleh Aset (trim dan huruf besar), jadi kunci pencarian disamakan. */
+    private static String normalisasi(String kode) {
+        if (kode == null) {
+            throw new IllegalArgumentException("kode tidak boleh kosong");
+        }
+        return kode.trim().toUpperCase();
     }
 }
