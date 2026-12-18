@@ -11,7 +11,7 @@ Saya perlu membedakan overloading dan overriding. `cari(String)` dan `cari(Strin
 
 ## Penggunaan AI
 - Alat yang dipakai: Claude
-- Bagian yang dibantu AI: override `hitungDenda`, method `hitungDendaDasar`, dua overload `cari`, dan draf catatan ini
+- Bagian yang dibantu AI: override `hitungDenda`, method `hitungDendaDasar`, dua overload `cari`
 - Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-04.md";
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada perubahan pada kode; saya menyalin hasilnya, menjalankan tes sampai lulus, lalu mempelajari tiap baris agar bisa menjelaskannya.
 - Satu hal yang saya pahami lebih baik sekarang: pemanggilan `aset.hitungDenda(3)` pada variabel bertipe `Aset` menjalankan versi milik `Ruang`, `Laptop`, atau `AlatLab` sesuai objek aslinya, bukan sesuai tipe variabel

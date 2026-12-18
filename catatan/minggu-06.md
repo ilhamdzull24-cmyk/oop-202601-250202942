@@ -11,7 +11,7 @@ Yang paling bikin bingung adalah menentukan multiplicity. Setelah baca ketentuan
 
 ## Penggunaan AI
 - Alat yang dipakai: Claude
-- Bagian yang dibantu AI: draf Class Diagram, Sequence Diagram (SVG), isi `solid.md`, dan draf catatan ini
-- Prompt utama: "kerjakan minggu-06 siap salin"; "buatkan svg class diagram dan sequence diagram"
+- Bagian yang dibantu AI: draf Class Diagram, Sequence Diagram (SVG), isi `solid.md`
+- Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-6.md"; "buatkan svg class diagram dan sequence diagram"
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada perubahan pada isi diagram; saya memeriksanya dengan kode di repo, lalu mempelajari tiap relasi dan multiplicity agar bisa menjelaskannya.
 - Satu hal yang saya pahami lebih baik sekarang: aggregation berarti bagian bisa hidup tanpa wadahnya, sedangkan composition berarti bagian ikut hilang bersama wadahnya

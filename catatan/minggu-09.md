@@ -17,5 +17,5 @@ Bagian tersulit adalah menentukan urutan pemeriksaan di `ajukan` agar keadaan ob
 - Alat yang dipakai: Claude
 - Bagian yang dibantu AI: tiga class exception, `Peminjaman.ubahStatus`, `JadwalPeminjaman.ajukan`, isi `KeputusanExceptionTest`
 - Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-09.md"
-- Yang saya ubah atau tolak dari saran AI, dan alasannya: Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada perubahan pada kode. Saya menjalankan tes sampai lulus, lalu mempelajari tiap barisnya, terutama alasan `ubahStatus` memeriksa dulu baru mengubah status dan urutan pemeriksaan pada `ajukan`.
+- Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada perubahan pada kode. Saya menjalankan tes sampai lulus, lalu mempelajari tiap barisnya, terutama alasan `ubahStatus` memeriksa dulu baru mengubah status dan urutan pemeriksaan pada `ajukan`.
 - Satu hal yang saya pahami lebih baik sekarang: exception domain dengan pesan yang jelas, ditambah keadaan objek yang tetap konsisten saat terjadi kegagalan (periksa dulu baru ubah), membuat program lebih mudah ditelusuri dan lebih aman

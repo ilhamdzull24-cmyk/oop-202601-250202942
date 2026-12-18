@@ -16,5 +16,5 @@ Hal yang paling menyulitkan adalah menentukan kondisi tumpang tindih yang tepat,
 - Alat yang dipakai: Claude
 - Bagian yang dibantu AI: `bentrok`, `semuaUrutMulai`, `perAset`, `hapus`, isi `BatasBentrokTest`
 - Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-07.md"
-- Yang saya ubah atau tolak dari saran AI, dan alasannya: - Yang saya ubah atau tolak dari saran AI, dan alasannya: nggak ada perubahan di kode. Saya jalanin tes sampai lulus, terus pelajari tiap baris, terutama rumus tumpang tindih dan kenapa `perAset` pakai `TreeMap`.
+- Yang saya ubah atau tolak dari saran AI, dan alasannya: nggak ada perubahan di kode. Saya jalanin tes sampai lulus, terus pelajari tiap baris, terutama rumus tumpang tindih dan kenapa `perAset` pakai `TreeMap`.
 - Satu hal yang saya pahami lebih baik sekarang: memilih struktur data itu tergantung kebutuhan, List buat urutan dan daftar biasa, Map buat mencari atau mengelompokan setiap kunci, dan Comparator buat menentukan aturan urutan

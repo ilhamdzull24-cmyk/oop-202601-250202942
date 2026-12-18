@@ -13,7 +13,7 @@ Saya perlu memastikan validasi dilakukan setelah `super(...)` dipanggil, karena 
 
 ## Penggunaan AI
 - Alat yang dipakai: Claude
-- Bagian yang dibantu AI: isi konstruktor, getter, dan `getJenis()` di `Ruang`, `Laptop`, `AlatLab`, serta draf catatan ini
+- Bagian yang dibantu AI: isi konstruktor, getter, dan `getJenis()` di `Ruang`, `Laptop`, `AlatLab`
 - Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-03.md";
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: 
 - Satu hal yang saya pahami lebih baik sekarang: subclass memakai ulang kode induk lewat `super`, sehingga validasi `Aset` otomatis berlaku, tetapi hubungan "adalah" ini bisa kaku jika yang berubah adalah perilaku, bukan jenis

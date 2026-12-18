@@ -11,7 +11,7 @@ Setelah `Aset` abstract, konstruktornya tidak bisa dipanggil langsung, jadi saya
 
 ## Penggunaan AI
 - Alat yang dipakai: Claude
-- Bagian yang dibantu AI: `bisaDipinjam`, `Aset` abstract, `DendaFlat`, `DendaProgresif`, dan draf catatan
-- Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-05.md";
+- Bagian yang dibantu AI: `bisaDipinjam`, `Aset` abstract, `DendaFlat`, `DendaProgresif`
+- Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-05.md"
 - Yang saya ubah atau tolak dari saran AI, dan alasannya:tidak ada perubahan pada kode; saya menjalankan tes sampai lulus lalu mempelajari tiap barisnya, terutama rumus progresif bertahap.
 - Satu hal yang saya pahami lebih baik sekarang: abstract class untuk hubungan "adalah" yang punya state bersama, interface untuk kontrak perilaku
