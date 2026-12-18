@@ -69,6 +69,26 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: `AsetFactory.buat` beserta method pembantu `periksaJumlah`, `keBilanganBulat`, dan `keTingkatRisiko`.
 - Tes yang membuktikan: `PolaDesainTest.factoryMenerimaKapasitasDenganSpasiDiSekitarAngka`, `PolaDesainTest.factoryMenerimaTingkatRisikoTanpaPeduliHurufBesarKecil`, `PolaDesainTest.factoryMenolakAtributBerlebih`
 
+## A-08: pemetaan hierarki aset ke satu tabel
+- Pertanyaan: gimana caranya Aset (Ruang, Laptop, AlatLab) disimpan ke tabel database?
+- Keputusan: saya pakai skema bawaan, yaitu satu tabel `aset` dengan kolom `jenis` sebagai pembeda. Kolom khusus tiap jenis (kapasitas, spesifikasi, nomor_inventaris, laboratorium, tingkat_risiko) dikosongkan (NULL) untuk jenis lain. Skemanya tidak saya ubah.
+- Alasan: jenis asetnya cuma tiga dan atribut khususnya sedikit, jadi satu tabel sudah cukup. Bacanya juga gampang karena tidak perlu JOIN. Kekurangannya, ada banyak kolom kosong, dan kalau ada jenis baru harus nambah kolom.
+- Dampak ke kode: `JdbcAsetDAO.simpan` mengisi kolom sesuai jenis, dan `JdbcAsetDAO.dariBaris` membuat objek lewat `AsetFactory` sesuai kolom `jenis`.
+- Tes yang membuktikan: `Minggu11DaoTest.simpanLaluCariRuang`, `Minggu11DaoTest.simpanLaluCariLaptop`, `KeputusanDaoTest.alatLabTersimpanDenganLaboratoriumDanTingkatRisiko`
+
+## A-09: normalisasi kode saat mencari dan menghapus
+- Pertanyaan: kode aset sudah dinormalisasi (trim dan huruf besar) oleh `Aset` di A-02. Terus kode yang dicari atau dihapus di DAO diperlakukan gimana?
+- Keputusan: kode yang dicari atau dihapus dinormalisasi dengan cara yang sama (trim dan huruf besar) sebelum dipakai di query.
+- Alasan: di database kodenya sudah tersimpan dalam bentuk normalisasi. Kalau tidak disamakan, mencari " r-1 " atau kode huruf kecil tidak akan ketemu, padahal asetnya ada dengan kode "R-1".
+- Dampak ke kode: method `JdbcAsetDAO.normalisasi`, dipakai oleh `cariByKode` dan `hapus`.
+- Tes yang membuktikan: `KeputusanDaoTest.cariByKodeMengabaikanSpasiDanHurufKecil`, `KeputusanDaoTest.hapusMengabaikanSpasiDanHurufKecil`, `Minggu11DaoTest.masukanBerbahayaTersimpanApaAdanyaBukanDieksekusi`
+
+## A-10: perilaku DAO pada kondisi yang tidak biasa
+- Pertanyaan: apa yang terjadi kalau memperbarui aset yang tidak ada, menghapus aset yang masih dipakai peminjaman, atau menyimpan peminjaman dengan peminjam atau aset yang belum ada?
+- Keputusan: semuanya ditolak dengan `DataAksesException`. `perbarui` pada kode yang tidak ada melempar exception (tidak diam saja), sedangkan `hapus` pada kode yang tidak ada mengembalikan false. DAO juga tidak memeriksa perpindahan status peminjaman, karena itu tugas `Peminjaman.ubahStatus`.
+- Alasan: kalau gagal tapi diam saja, bug-nya susah dicari. Foreign key di database juga menjaga supaya data tetap nyambung. Aturan status saya biarkan di lapisan bisnis supaya DAO fokus ke penyimpanan data saja.
+- Dampak ke kode: `JdbcAsetDAO.perbarui`, `JdbcAsetDAO.hapus`, `JdbcPeminjamanDAO.simpan`, dan `JdbcPeminjamanDAO.perbaruiStatus`.
+- Tes yang membuktikan: `KeputusanDaoTest.perbaruiAsetYangTidakAdaMelemparDataAksesException`, `KeputusanDaoTest.hapusAsetYangDipakaiPeminjamanDitolakDanAsetTetapAda`, `KeputusanDaoTest.simpanPeminjamanDenganPeminjamTidakAdaDitolak`, `KeputusanDaoTest.simpanPeminjamanDenganAsetBelumDisimpanDitolak`
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
