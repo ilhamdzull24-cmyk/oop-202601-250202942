@@ -14,6 +14,6 @@ Kendala yang paling kerasa muncul waktu mengetes input berbahaya: pencarian paka
 ## Penggunaan AI
 - Alat yang dipakai: Claude
 - Bagian yang dibantu AI: semua method di `JdbcAsetDAO` dan `JdbcPeminjamanDAO`
-- Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-10.md"
+- Prompt utama: "buatkan rangkuman pemahaman pengerjaan minggu-11.md"
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: tidak ada perubahan di kode. Saya jalankan tes sampai lulus, lalu saya pelajari tiap barisnya, terutama kenapa pakai `PreparedStatement` dan kenapa kode dinormalisasi waktu mencari.
 - Satu hal yang saya pahami lebih baik sekarang: PreparedStatement memisahkan perintah SQL dari datanya, jadi SQL injection tidak bisa terjadi, dan DAO memisahkan urusan penyimpanan dari logika bisnis

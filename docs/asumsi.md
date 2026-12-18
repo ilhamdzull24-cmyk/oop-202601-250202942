@@ -89,6 +89,20 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Alasan: kalau gagal tapi diam saja, bug-nya susah dicari. Foreign key di database juga menjaga supaya data tetap nyambung. Aturan status saya biarkan di lapisan bisnis supaya DAO fokus ke penyimpanan data saja.
 - Dampak ke kode: `JdbcAsetDAO.perbarui`, `JdbcAsetDAO.hapus`, `JdbcPeminjamanDAO.simpan`, dan `JdbcPeminjamanDAO.perbaruiStatus`.
 - Tes yang membuktikan: `KeputusanDaoTest.perbaruiAsetYangTidakAdaMelemparDataAksesException`, `KeputusanDaoTest.hapusAsetYangDipakaiPeminjamanDitolakDanAsetTetapAda`, `KeputusanDaoTest.simpanPeminjamanDenganPeminjamTidakAdaDitolak`, `KeputusanDaoTest.simpanPeminjamanDenganAsetBelumDisimpanDitolak`
+
+## A-11: pemetaan AsetRequest ke atribut AsetFactory
+- Pertanyaan: `AsetRequest` punya banyak field yang bisa null. Bagaimana field itu dipetakan ke atribut `AsetFactory.buat`?
+- Keputusan: atribut dipilih sesuai `jenis` (RUANG: kapasitas; LAPTOP: spesifikasi dan nomorInventaris; ALAT_LAB: laboratorium dan tingkatRisiko). Field yang tidak relevan untuk jenis itu diabaikan. Field yang relevan tetapi null diteruskan sebagai null ke `AsetFactory`, dan service tidak membuat pengecekan sendiri. Jenis yang kosong ditolak oleh service.
+- Alasan: aturan validasi atribut sudah dimiliki `AsetFactory` dan konstruktor aset (minggu 10), jadi service tidak perlu menulisnya lagi. Semua kegagalan keluar sebagai `IllegalArgumentException` yang dipetakan ke HTTP 400 oleh `GlobalExceptionHandler`.
+- Dampak ke kode: `AsetService.buat` dan `AsetService.atributDari`, serta `GlobalExceptionHandler` untuk pemetaan 400.
+- Tes yang membuktikan: `KeputusanAsetApiTest.ruangTanpaKapasitasMengembalikan400`, `KeputusanAsetApiTest.laptopTanpaNomorInventarisMengembalikan400`, `KeputusanAsetApiTest.jenisKosongMengembalikan400`, `KeputusanAsetApiTest.tingkatRisikoHurufKecilDiterima`
+
+## A-12: normalisasi kode di lapisan API dan bentuk respons
+- Pertanyaan: bagaimana API memperlakukan kode yang berspasi atau berhuruf kecil saat membuat, mencari, dan menghapus aset?
+- Keputusan: kode yang dicari atau dihapus dinormalisasi (trim dan huruf besar) seperti di `Aset` (A-02) dan DAO (A-09). Respons berisi kode dalam bentuk normalisasi, dan header `Location` pada 201 menunjuk ke `/api/aset/{kode}`. Respons hanya memuat kode, nama, jenis, status, dan kondisi.
+- Alasan: kode tersimpan dalam bentuk normalisasi, sehingga `GET /api/aset/k12-7` harus menemukan aset "K12-7". Bentuk respons mengikuti kontrak dosen agar konsisten.
+- Dampak ke kode: `AsetService.normalisasi` (dipakai `cari` dan `hapus`) serta `AsetController.buat`.
+- Tes yang membuktikan: `KeputusanAsetApiTest.kodeDinormalisasiDanBisaDicariDenganHurufKecil`, `KeputusanAsetApiTest.hapusDenganKodeHurufKecilBerhasil`, `KeputusanAsetApiTest.pembuatanMemberiHeaderLocationKeAsetBaru`, `KeputusanAsetApiTest.responsTidakMemuatAtributKhususJenis`
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
